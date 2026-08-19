@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amorsito 💜</title>
+    <style>
+        /* Variables de Colores (Morado Pastel, Negro Mate) */
+        :root {
+            --bg-dark: #121016;         /* Negro mate profundo */
+            --card-bg: #1c1825;         /* Negro mate violáceo */
+            --purple-main: #b185db;     /* Morado pastel principal */
+            --purple-light: #d8bbff;    /* Morado pastel claro */
+            --purple-dark: #7b2cbf;     /* Morado oscuro para acentos */
+            --text-color: #f1e6ff;      /* Texto lavanda suave */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor de corazones cayendo de fondo */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            top: -20px;
+            color: var(--purple-main);
+            font-size: 1.2rem;
+            opacity: 0.7;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Encabezado adaptable */
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        header h1 {
+            color: var(--purple-light);
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            text-shadow: 0 0 10px rgba(177, 133, 219, 0.5);
+            margin-bottom: 8px;
+        }
+
+        /* Efecto de palabra TE AMO deslumbrante */
+        .te-amo-badge {
+            display: inline-block;
+            color: #ffb7c5;
+            font-weight: bold;
+            font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px #d8bbff, 0 0 15px #b185db;
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.08); opacity: 1; text-shadow: 0 0 12px #ffb7c5, 0 0 20px #d8bbff; }
+        }
+
+        /* Galería de Botones adaptable para celular */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 25px;
+            z-index: 1;
+        }
+
+        .btn-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--purple-dark);
+            border-radius: 20px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-card:hover, .btn-card:active {
+            transform: translateY(-3px);
+            border-color: var(--purple-light);
+            box-shadow: 0 5px 15px rgba(177, 133, 219, 0.3);
+        }
+
+        .btn-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--purple-main);
+            margin-bottom: 8px;
+        }
+
+        .btn-card span {
+            font-weight: bold;
+            color: var(--purple-light);
+            font-size: 0.95rem;
+        }
+
+        /* Contenedor de Secciones */
+        .content-area {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--card-bg);
+            border: 2px dashed var(--purple-main);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: var(--purple-light);
+            margin-bottom: 15px;
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+        }
+
+        .poem {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            line-height: 1.6;
+            color: var(--text-color);
+            font-style: italic;
+        }
+
+        /* Tarjeta de Música para la Sección 2 (Reemplazo del iframe) */
+        .music-card {
+            background-color: var(--bg-dark);
+            border: 2px solid var(--purple-main);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .music-icon {
+            font-size: 3rem;
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .yt-btn {
+            display: inline-block;
+            background-color: #ff0000;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .yt-btn:hover, .yt-btn:active {
+            transform: scale(1.05);
+            background-color: #cc0000;
+        }
+
+        /* Estilos para la foto de la Sección 3 */
+        .love-photo {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            border-radius: 15px;
+            border: 3px solid var(--purple-main);
+            box-shadow: 0 5px 15px rgba(177, 133, 219, 0.4);
+            margin-bottom: 15px;
+        }
+
+        .love-text {
+            font-size: clamp(0.95rem, 3.2vw, 1.1rem);
+            line-height: 1.6;
+            color: var(--text-color);
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 10px; }
+            .content-area { padding: 15px; }
+            .btn-card img { width: 70px; height: 70px; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de corazones animado -->
+    <div id="hearts-container"></div>
+
+    <header>
+        <h1>🖤 para mi amorsito 💜</h1>
+        <div class="te-amo-badge">💖 TE AMO 💖</div>
+    </header>
+
+    <!-- Sección de Botones -->
+    <div class="grid-container">
+        
+        <!-- Botón 1: Poema -->
+        <div class="btn-card" onclick="showSection('poema')">
+            <img src="Kuromi Foto 1.jfif" alt="Kuromi Foto 1">
+            <span>Botón 1 💌</span>
+        </div>
+
+        <!-- Botón 2: Galería / Música -->
+        <div class="btn-card" onclick="showSection('seccion2')">
+            <img src="Kuromi Foto 1.jfif" alt="Kuromi Foto 1">
+            <span>Botón 2 ✨</span>
+        </div>
+
+        <!-- Botón 3: Notas -->
+        <div class="btn-card" onclick="showSection('seccion3')">
+            <img src="Kuromi Foto 1.jfif" alt="Kuromi Foto 1">
+            <span>Botón 3 🖤</span>
+        </div>
+
+    </div>
+
+    <!-- Área de Contenido -->
+    <div class="content-area">
+        
+        <!-- Mensaje Inicial -->
+        <div id="inicio" class="section active">
+            <h2>¡Bienvenidx!</h2>
+            <p>Toca cualquiera de los botones con la foto de Kuromi para descubrir qué hay dentro.</p>
+        </div>
+
+        <!-- Sección Botón 1: Poema -->
+        <div id="poema" class="section">
+            <h2>Para Ti 💜</h2>
+            <p class="poem">
+                "amor te amo te amo y te amare siempre mi amor nunca dejare de amarte mi amor cada latido y cada pensamiento mio lleva escrito tu nombre amor"
+            </p>
+        </div>
+
+        <!-- Sección Botón 2: Solución al Error 153 -->
+        <div id="seccion2" class="section">
+            <h2>para my love 🎵</h2>
+            <div class="music-card">
+                <div class="music-icon">🎶🎧</div>
+                <p>Una canción especial para ti:</p>
+                <a href="https://www.youtube.com/watch?v=fgXDHQm5eq4" target="_blank" class="yt-btn">
+                    ▶ Escuchar en YouTube
+                </a>
+            </div>
+        </div>
+
+        <!-- Sección Botón 3 -->
+        <div id="seccion3" class="section">
+            <h2>TE AMO💗</h2>
+            <img src="primerafotojuntos.jfif" alt="Nuestra primera foto juntos" class="love-photo" onerror="this.onerror=null; this.src='primerafotojuntos.jpg';">
+            <p class="love-text">
+                Gracias por llegar a mi vida y convertirte en mi refugio seguro. Guardarte entre mis brazos es el lugar donde más en paz me siento en este mundo; cada segundo a tu lado me enseña lo hermoso que es amar de una forma pura, sana y sincera. Gracias por tu bondad, por tu paciencia y por caminar a mi lado dándome tu amor incondicional. Tenerte conmigo es el regalo más bonito que la vida me ha dado y siempre voy a cuidar de ti con todo mi corazón.
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartIcons = ['💜', '💗', '🖤', '🤍', '💖'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                
+                const duration = Math.random() * 4 + 3;
+                heart.style.animationDuration = duration + 's';
+                
+                container.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }, 400);
+        }
+
+        createHearts();
+    </script>
+
+</body>
+</html>
